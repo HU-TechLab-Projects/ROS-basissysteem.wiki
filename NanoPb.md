@@ -44,16 +44,10 @@ Voor dit voorbeeld breiden we een makefile van HWLIB uit.
 #
 #============================================================================
 include nanopb/extra/nanopb.mk
-#GOOGLE_DIR ?= $(HOME)/protobuf-3.7.1/src/
 CPPFLAGS = -Wall -Werror -g -O0
-CPPFLAGS += -I$(NANOPB_DIR)
-#CPPFLAGS += -I$(GOOGLE_DIR)
-
-proto: simple.proto
-	$(PROTOC) $(PROTOC_OPTS) --nanopb_out=. simple.proto
 
 #source files in this project (main.* is automatically assumed)
-SOURCES := simple.pb.c pb_common.c pb_decode.c pb_encode.c
+SOURCES := 
 
 # header files in this project
 HEADERS :=
@@ -68,4 +62,13 @@ include $(RELATIVE)/makefile.link
 
 ```
 
+De include regel toe die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
 
+De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
+
+```make
+proto: example.proto
+  $(PROTOC) $(PROTOC_OPTS) --nanopb_out=. example.proto
+```
+
+Deze regel in de makefile zorgt er voor dat als het commando "make proto" wordt gegeven de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
