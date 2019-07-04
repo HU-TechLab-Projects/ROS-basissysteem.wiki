@@ -97,7 +97,7 @@ De eerste, CPPFLAGS, regel heeft een gelijke functionaliteit als de SEARCH varia
 
 Na het toevoegen van al deze regels aan de makefile kan de makefile zowel native als voor de Arduino binaries compileren die gebruik maken van NanoPb. Deze uiteindelijke makefile ziet er zo uit:
 
-## Uiteindelijke makefile
+### Uiteindelijke makefile
 ```make
 #============================================================================
 #
