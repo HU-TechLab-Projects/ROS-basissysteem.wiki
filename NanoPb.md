@@ -63,7 +63,7 @@ RELATIVE := ..
 include $(RELATIVE)/makefile.link
 
 ```
-### Voor de Arduino
+### Compileren voor de Arduino
 De include regel toe die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
 
 De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
@@ -96,6 +96,8 @@ native: native.cpp $(NANOPB_CORE)
 De eerste, CPPFLAGS, regel heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb. 
 
 Na het toevoegen van al deze regels aan de makefile kan de makefile zowel native als voor de Arduino binaries compileren die gebruik maken van NanoPb. Deze uiteindelijke makefile ziet er zo uit:
+
+## Uiteindelijke makefile
 ```make
 #============================================================================
 #
