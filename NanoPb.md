@@ -73,7 +73,7 @@ proto: example.proto
   $(PROTOC) $(PROTOC_OPTS) --nanopb_out=. example.proto
 ```
 
-Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven **word** de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
+Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven word de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
 De variable $(PROTOC) verwijst naar de **ge** hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
 De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn.
 
