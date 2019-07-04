@@ -55,7 +55,7 @@ SOURCES :=
 HEADERS :=
 
 # other places to look for files for this project
-SEARCH  := $(NANOPB_DIR)
+SEARCH  :=
 
 # set RELATIVE to the next higher directory
 # and defer to the appropriate Makefile.* there
@@ -82,15 +82,58 @@ In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de m
 SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
 SEARCH  := $(NANOPB_DIR)
 ```
-Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren.
+Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren met de "make" of "make run" commando's.
 
 ### Native compilatie
-Omdat het mogelijk is om met NanoPb  communicatie tussen de Arduino en een hoger platform (bijvoorbeeld een PC of Raspeberry Pi) te implementeren is het ook handig om te weten hoe NanoPb gebruikt kan worden voor het compileren van native programma's. 
+Omdat het mogelijk is om met NanoPb  communicatie tussen de Arduino en een hoger platform (bijvoorbeeld een PC of Raspeberry Pi) te implementeren is het ook handig om te weten hoe NanoPb gebruikt kan worden voor het compileren van native programma's. Hiervoor worden de volgende regels toegevoegd.
 
 ```make
-native: native.cpp proto $(NANOPB_CORE)
+CPPFLAGS += -I$(NANOPB_DIR)
+
+native: native.cpp $(NANOPB_CORE)
   g++ native.cpp simple.pb.c $(NANOPB_CORE) $(CPPFLAGS) -o native
+```
+De eerste, CPPFLAGS, regel heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb. 
+
+Na het toevoegen van al deze regels aan de makefile kan de makefile zowel native als voor de Arduino binaries compileren die gebruik maken van NanoPb. Deze uiteindelijke makefile ziet er zo uit:
+```make
+#============================================================================
+#
+# simple project makefile (just a main file)
+#
+# (c) Wouter van Ooijen (wouter@voti.nl) 2017
+#
+# Distributed under the Boost Software License, Version 1.0.
+# (See accompanying file LICENSE_1_0.txt or copy at
+# http://www.boost.org/LICENSE_1_0.txt)
+#
+#============================================================================
+include nanopb/extra/nanopb.mk
+CPPFLAGS = -Wall -Werror -g -O0
+CPPFLAGS += -I$(NANOPB_DIR)
+
+proto: example.proto
+  $(PROTOC) $(PROTOC_OPTS) --nanopb_out=. example.proto
+
+native: native.cpp $(NANOPB_CORE)
+  g++ native.cpp simple.pb.c $(NANOPB_CORE) $(CPPFLAGS) -o native
+
+#source files in this project (main.* is automatically assumed)
+SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
+
+# header files in this project
+HEADERS :=
+
+# other places to look for files for this project
+SEARCH  := $(NANOPB_DIR)
+
+# set RELATIVE to the next higher directory
+# and defer to the appropriate Makefile.* there
+RELATIVE := ..
+include $(RELATIVE)/makefile.link
+
 ```
 
 
-  
+
+
