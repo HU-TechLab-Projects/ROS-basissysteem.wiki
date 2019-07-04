@@ -5,6 +5,23 @@ Download de laatste stabiele versie van NanoPb [hier.](https://jpa.kapsi.fi/nano
 Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
 
 # Gebruik
+NanoPb bied een makefile aan waarin de benodigde variabelen worden gedefinieerd om NanoPb vanuit een makefile aan te roepen.
+Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegeveogd worden aan de makefile die voor de compilatie van de code zorgt.
+
+Dit kan gedaan worden relatief aan de makefile van een project.
+```make
+#In dit voorbeeld zit de nanopb folder in de project folder 
+include nanopb/extra/nanopb.mk
+```
+Of met een absoluut pad vanaf de root
+```
+include /home/(username)/myproject/nanopb/extra/nanopb.mk
+```
+
+
+
+
+
 ```make
 proto: simple.proto
 	$(PROTOC) $(PROTOC_OPTS) --nanopb_out=. simple.proto
