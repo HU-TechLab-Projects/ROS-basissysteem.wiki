@@ -64,7 +64,7 @@ include $(RELATIVE)/makefile.link
 
 ```
 ### Compileren voor de Arduino
-De include regel toe die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
+**De include regel toe** die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
 
 De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
 
@@ -73,8 +73,8 @@ proto: example.proto
   $(PROTOC) $(PROTOC_OPTS) --nanopb_out=. example.proto
 ```
 
-Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
-De variable $(PROTOC) verwijst naar de ge hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
+Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven **word** de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
+De variable $(PROTOC) verwijst naar de **ge** hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
 De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn.
 
 In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. 
