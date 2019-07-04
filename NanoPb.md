@@ -14,7 +14,7 @@ Dit kan gedaan worden relatief aan de makefile van een project.
 include nanopb/extra/nanopb.mk
 ```
 Of met een absoluut pad vanaf de root
-#In dit voorbeeld zit de nanopb folder in de project folder```
+```make
 include /home/(username)/myproject/nanopb/extra/nanopb.mk
 ```
 
