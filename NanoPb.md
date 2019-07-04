@@ -72,5 +72,7 @@ proto: example.proto
 ```
 
 Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
-Zoals eerder beschreven word $(PROTOC) hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
-De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn en dat de naam, in dit geval example, gewoon behouden mag worden
+De variable $(PROTOC) verwijst naar de ge hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
+De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn.
+
+In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren.
