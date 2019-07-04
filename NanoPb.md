@@ -63,7 +63,7 @@ RELATIVE := ..
 include $(RELATIVE)/makefile.link
 
 ```
-
+### Voor de Arduino
 De include regel toe die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
 
 De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
@@ -83,3 +83,14 @@ SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
 SEARCH  := $(NANOPB_DIR)
 ```
 Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren.
+
+### Native compilatie
+Omdat het mogelijk is om met NanoPb  communicatie tussen de Arduino en een hoger platform (bijvoorbeeld een PC of Raspeberry Pi) te implementeren is het ook handig om te weten hoe NanoPb gebruikt kan worden voor het compileren van native programma's. 
+
+```make
+native: native.cpp proto $(NANOPB_CORE)
+  g++ native.cpp simple.pb.c $(NANOPB_CORE) $(CPPFLAGS) -o native
+```
+
+
+  
