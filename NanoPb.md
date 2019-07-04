@@ -6,7 +6,7 @@ Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
 ** **
 # Gebruik
 ## NanoPb files en variabelen
-De NanoPb library **bied** een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
+De NanoPb library bied een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
 Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegevoegd worden aan de makefile die voor de compilatie van de code zorgt.
 
 Dit kan gedaan worden relatief aan de makefile van een project.
