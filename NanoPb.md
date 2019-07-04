@@ -5,6 +5,7 @@ Download de laatste stabiele versie van NanoPb [hier.](https://jpa.kapsi.fi/nano
 Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
 
 # Gebruik
+## NanoPb files en variabelen
 NanoPb bied een makefile aan waarin de benodigde variabelen worden gedefinieerd om NanoPb vanuit een makefile aan te roepen.
 Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegeveogd worden aan de makefile die voor de compilatie van de code zorgt.
 
@@ -30,6 +31,7 @@ $(NANOPB_DIR)
 $(NANOPB_CORE) 
 ```
 Deze variabelen kunnen gebruikt worden om in een makefile NanoPb een bericht te laten genereren en er voor te zorgen dat de juiste files worden meegecompileerd.
+## HWLIB makefile
 Voor dit voorbeeld breiden we een makefile van HWLIB uit.
 ```make
 #============================================================================
@@ -75,4 +77,9 @@ Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeve
 De variable $(PROTOC) verwijst naar de ge hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
 De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn.
 
-In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren.
+In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. 
+```make
+SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
+SEARCH  := $(NANOPB_DIR)
+```
+Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren.
