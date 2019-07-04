@@ -10,15 +10,20 @@ Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegeveogd w
 
 Dit kan gedaan worden relatief aan de makefile van een project.
 ```make
-#In dit voorbeeld zit de nanopb folder in de project folder 
+#In deze voorbeelden zit de nanopb folder in de project folder 
 include nanopb/extra/nanopb.mk
 ```
 Of met een absoluut pad vanaf de root
 ```make
 include /home/(username)/myproject/nanopb/extra/nanopb.mk
 ```
-
-
+De variabelen die in deze file worden gedefinieerd zijn als volgt:
+```make
+$(PROTOC)      #Verwijzing naar de protoc generator binary
+$(PROTOC_OPTS) #Configuratie van de generator zodat hij NanoPb kan gebruiken
+$(NANOPB_DIR)  #Pad naar de NanoPb root folder
+$(NANOPB_CORE) #Centrale bestanden voor het gebruik van NanoPb pb_encode.c, pb_decode.c en pb_common.c
+```
 
 
 
