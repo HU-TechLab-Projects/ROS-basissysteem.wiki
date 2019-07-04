@@ -19,10 +19,14 @@ include /home/(username)/myproject/nanopb/extra/nanopb.mk
 ```
 De variabelen die in deze file worden gedefinieerd zijn als volgt:
 ```make
-$(PROTOC)      #Verwijzing naar de protoc generator binary
-$(PROTOC_OPTS) #Configuratie van de generator zodat hij NanoPb kan gebruiken
-$(NANOPB_DIR)  #Pad naar de NanoPb root folder
-$(NANOPB_CORE) #Centrale bestanden voor het gebruik van NanoPb pb_encode.c, pb_decode.c en pb_common.c
+#Verwijzing naar de protoc generator binary
+$(PROTOC)      
+#Configuratie van de generator zodat hij NanoPb kan gebruiken
+$(PROTOC_OPTS)
+#Pad naar de NanoPb root folder 
+$(NANOPB_DIR)
+#Centrale bestanden voor het gebruik van NanoPb pb_encode.c, pb_decode.c en pb_common.c
+$(NANOPB_CORE) 
 ```
 
 
