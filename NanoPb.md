@@ -3,7 +3,7 @@ De installatie van NanoPb is een simpel proces
 
 Download de laatste stabiele versie van NanoPb [hier.](https://jpa.kapsi.fi/nanopb/download/)
 Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
-** **
+
 # Gebruik
 ## NanoPb files en variabelen
 De NanoPb library bied een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
@@ -64,7 +64,7 @@ include $(RELATIVE)/makefile.link
 
 ```
 ### Compileren voor de Arduino
-**De include regel toe** die de NanoPb variabelen aan ons beschikbaar maakt is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat onze nanopb folder in onze projectmap.
+De regel die nanopb.mk include zodat de NanoPb variabelen beschikbaar worden is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat de "nanopb" folder in onze projectmap.
 
 De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
 
@@ -74,8 +74,8 @@ proto: example.proto
 ```
 
 Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven word de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
-De variable $(PROTOC) verwijst naar de **ge** hier gebruikt om de generator aan te roepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
-De optie --nanpb_out=. geeft aan dat de output van de generator in NanoPb stijl moet zijn.
+De variable $(PROTOC) verwijst naar de binary van de generator zodat deze wordt aangeroepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
+De optie --nanpb_out=. geeft aan dat de output van de generator de NanoPb C stijl source en header moet genereren.
 
 In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. 
 ```make
@@ -93,7 +93,7 @@ CPPFLAGS += -I$(NANOPB_DIR)
 native: native.cpp $(NANOPB_CORE)
   g++ native.cpp simple.pb.c $(NANOPB_CORE) $(CPPFLAGS) -o native
 ```
-De eerste, CPPFLAGS, regel heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb. 
+De eerste regel, CPPFLAGS, heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb. 
 
 Na het toevoegen van al deze regels aan de makefile kan de makefile zowel native als voor de Arduino binaries compileren die gebruik maken van NanoPb. Deze uiteindelijke makefile ziet er zo uit:
 
