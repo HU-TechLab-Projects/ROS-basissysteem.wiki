@@ -11,7 +11,7 @@ Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegevoegd w
 
 Dit kan gedaan worden relatief aan de makefile van een project.
 ```make
-#In deze voorbeelden zit de nanopb folder in de project folder 
+#In deze voorbeelden zit de nanopb folder in de project folder
 include nanopb/extra/nanopb.mk
 ```
 Of met een absoluut pad vanaf de root
@@ -24,11 +24,11 @@ De variabelen die in deze file worden gedefinieerd zijn als volgt:
 $(PROTOC)      
 #Configuratie van de generator zodat hij NanoPb kan gebruiken
 $(PROTOC_OPTS)
-#Pad naar de NanoPb root folder 
+#Pad naar de NanoPb root folder
 $(NANOPB_DIR)
-#Centrale bestanden voor het gebruik van NanoPb 
+#Centrale bestanden voor het gebruik van NanoPb
 #pb_encode.c, pb_decode.c en pb_common.c
-$(NANOPB_CORE) 
+$(NANOPB_CORE)
 ```
 Deze variabelen kunnen gebruikt worden om in een makefile NanoPb een bericht te laten genereren en er voor te zorgen dat de juiste files worden meegecompileerd.
 ## HWLIB makefile
@@ -49,7 +49,7 @@ include nanopb/extra/nanopb.mk
 CPPFLAGS = -Wall -Werror -g -O0
 
 #source files in this project (main.* is automatically assumed)
-SOURCES := 
+SOURCES :=
 
 # header files in this project
 HEADERS :=
@@ -66,7 +66,7 @@ include $(RELATIVE)/makefile.link
 ### Compileren voor de Arduino
 De regel die nanopb.mk include zodat de NanoPb variabelen beschikbaar worden is al toegevoegd in dit voorbeeld. Net zoals in het eerste voorbeeld staat de "nanopb" folder in onze projectmap.
 
-De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de c headers. De protofile die voor dit voorbeeld wordt gebruikt is example.proto. Hoe deze file in elkaar zit wordt verderop besproken.
+De eerste regel die we gaan toevoegen is de regel voor het omzetten van een .proto file naar de C headers. De protofile die voor dit voorbeeld wordt gebruikt is "example.proto". Hoe deze file in elkaar zit wordt verderop besproken.
 
 ```make
 proto: example.proto
@@ -75,14 +75,14 @@ proto: example.proto
 
 Deze regel in de makefile zorgt er voor dat als het commando "make proto" gegeven word de NanoPb generator het bestand example.proto omzet naar example.pb.c en example.pb.h.
 De variable $(PROTOC) verwijst naar de binary van de generator zodat deze wordt aangeroepen en $(PROTOC_OPTS) geeft de generator de opties om NanoPb te kunnen gebruiken.
-De optie --nanpb_out=. geeft aan dat de output van de generator de NanoPb C stijl source en header moet genereren.
+De optie --nanpb_out=. geeft aan dat de output van de generator in de NanoPb C stijl source en header moet zijn.
 
-In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden. 
+In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de makefile zelf beschreven kan hiermee aangeven worden of er nog andere locaties zijn waar naar bestanden voor dit project gezocht moet worden.
 ```make
 SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
 SEARCH  := $(NANOPB_DIR)
 ```
-Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om het project te compileren met de "make" of "make run" commando's.
+Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om projecten met NanoPb te compileren door gebruik van het "make" of "make run" commando.
 
 ### Native compilatie
 Omdat het mogelijk is om met NanoPb  communicatie tussen de Arduino en een hoger platform (bijvoorbeeld een PC of Raspeberry Pi) te implementeren is het ook handig om te weten hoe NanoPb gebruikt kan worden voor het compileren van native programma's. Hiervoor worden de volgende regels toegevoegd.
@@ -93,7 +93,7 @@ CPPFLAGS += -I$(NANOPB_DIR)
 native: native.cpp $(NANOPB_CORE)
   g++ native.cpp simple.pb.c $(NANOPB_CORE) $(CPPFLAGS) -o native
 ```
-De eerste regel, CPPFLAGS, heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb. 
+De eerste regel, CPPFLAGS, heeft een gelijke functionaliteit als de SEARCH variable, hij geeft aan dat de compiler in $(NANOPB_DIR) moet zoeken naar bestanden die nodig zijn voor compilatie.  De tweede regel geeft de mogelijkheid om met het commando "make native" een binary te compileren die gebruik maakt van de NanoPb functionaliteiten. het g++ commando roep de C++ compiler aan met de source files. Native.cpp bevat in dit geval de main functie van het programma. De $(NANOPB_CORE) variabele geeft aan de compiler de benodigde bestanden voor het gebruik van NanoPb.
 
 Na het toevoegen van al deze regels aan de makefile kan de makefile zowel native als voor de Arduino binaries compileren die gebruik maken van NanoPb. Deze uiteindelijke makefile ziet er zo uit:
 
@@ -133,9 +133,66 @@ SEARCH  := $(NANOPB_DIR)
 # and defer to the appropriate Makefile.* there
 RELATIVE := ..
 include $(RELATIVE)/makefile.link
+```
 
+Dit is de basis van hoe te compileren
+
+#Message files
+
+NanoPb genereerd source en header files op basis van een ".proto" file. In dit bestand wordt gedefineerd welke datavelden een bericht heeft. Het voorbeeld wat hier wordt gegeven is het minimale dat nodig is voor het gebruik van NanoPb. Voor het genereren van complexere bericthen is [hier](https://developers.google.com/protocol-buffers/docs/proto3) de volledige documentatie van de proto3 syntax beschikbaar. Dit is ook de syntax die in dit voorbeeld wordt gebruikt en wordt aanbevolen over het gebruik van de proto2 syntax omdat de proto3 syntax actiever wordt onderhouden.
+
+ Hier volgt een voorbeeld van een ".proto" file in de proto3 syntax met simpele waardes:
+```cpp
+# example.proto
+syntax = "proto3";
+
+message TrueMessage {
+    bool  istrue  = 1;
+    int32 msgnum  = 2;
+}
+```
+In dit voorbeeld maaken we een bericht aan met de naam TrueMessage. Dit bericht heeft twee velden: istrue met het type bool,en msgnum met het type int32. Een overzicht van datatypes en waar ze mee overeenkomen in c++ is [hier](https://developers.google.com/protocol-buffers/docs/proto3#scalar) te vinden. De nummers die aan de velden worden toegewezen representeren niet de waardes die in de velden worden opgeslagen maar zijn unieke nummers die gebruikt kunnen worden bij het handmatig encoderen en decoderen van berichen. Dit is een onderwerp wat in deze tutorial niet verder aan de orde komt maar voor de geintresseerde is [hier](https://jpa.kapsi.fi/nanopb/docs/reference.html#defining-the-options-in-a-options-file) een link naar de API reffrence van NanoPb waar de geavanceerdere functies van NanoPb in worden beschreven.
+
+Met een bericht zoals hierboven gedefineerd genereerd NanoPb de volgende dingen:
+
+```cpp
+//het struct waar de waardes in worden opgeslagen
+typedef struct _TrueMessage {
+    bool istrue;
+    int32_t msgnum;
+} MyMessage;
+// definities van de initializer values voor het struct
+#define TrueMessage_init_zero     {false, 0}
+/* Het is mogelijk om default values te generen voor een struct
+maar deze tutorial gaat hier niet verder op in
+indien niet gedefineerd zijn de default values identiek aan de zero values */
+#define TrueMessage_init_default  {false, 0}
+
+// Field tags die gebruikt kunnen worden voor handmatig endoderen en decoderen
+#define TrueMessage_istrue_tag  1
+#define TrueMessage_msgnum_tage 2
+
+// Een array die de velden van het bericht representeert
+extern const pb_field_t TrueMessage_fields[3];
+
+// En een definite van de groote van het bericht
+#define TrueMessage_size                12
 ```
 
 
 
 
+message MyMessage {
+    string name         = 1;
+    repeated int32 ids  = 2;
+    int32 msgnum        = 3;
+}
+
+
+```cpp
+# myproto.options
+MyMessage.name         max_size:40
+MyMessage.ids          max_count:5
+```
+
+Een voorbeeld van het gebruik van een gegenereerde message is [insert link to Proof of Concept between arduino and pc here] te vinden
