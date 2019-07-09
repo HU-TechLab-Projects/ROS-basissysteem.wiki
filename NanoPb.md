@@ -137,7 +137,7 @@ include $(RELATIVE)/makefile.link
 
 Dit is de basis van hoe te compileren
 
-#Message files
+# Message files
 
 NanoPb genereerd source en header files op basis van een ".proto" file. In dit bestand wordt gedefineerd welke datavelden een bericht heeft. Het voorbeeld wat hier wordt gegeven is het minimale dat nodig is voor het gebruik van NanoPb. Voor het genereren van complexere bericthen is [hier](https://developers.google.com/protocol-buffers/docs/proto3) de volledige documentatie van de proto3 syntax beschikbaar. Dit is ook de syntax die in dit voorbeeld wordt gebruikt en wordt aanbevolen over het gebruik van de proto2 syntax omdat de proto3 syntax actiever wordt onderhouden.
 
