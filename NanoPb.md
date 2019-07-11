@@ -156,6 +156,7 @@ In dit voorbeeld maaken we een bericht aan met de naam TrueMessage. Dit bericht 
 Met een bericht zoals hierboven gedefineerd genereerd NanoPb de volgende dingen:
 
 ```cpp
+# truemessage.proto
 //het struct waar de waardes in worden opgeslagen
 typedef struct _TrueMessage {
     bool istrue;
@@ -179,20 +180,39 @@ extern const pb_field_t TrueMessage_fields[3];
 #define TrueMessage_size                12
 ```
 
-Op het moment dat
+Op het moment dat er een bericht gemaakt wordt met strings of herhaalde variabelen wordt het allemaal wat ingewikkelder. Voor deze dingen genereerd NanoPb callback types.
 
-
+```cpp
+# myproto.proto
 message MyMessage {
     string name         = 1;
     repeated int32 ids  = 2;
-    int32 msgnum        = 3;
 }
 
+// resulteerende struct
+typedef struct _MyMessage {
+    pb_callback_t name;
+    pb_callback_t ids;
+} MyMessage;
+```
+
+Deze callback types verwachten een callback functie die aan hun verteld wat er geencode wordt. Dit zorgt voor dat er dynamisch strings en arrays in een message verwerkt kunnen worden. Documentatie betreffende de callback functies is [hier](https://jpa.kapsi.fi/nanopb/docs/concepts.html#field-callbacks) te vinden.
+
+Als het gebruik van callabck functies voor het invullen van velden niet gewenst is dan kan er in een .options file, in de zelfde map als de .proto, een maximale lengte voor strings en een maximaal aantal herhalingen voor een repeated veld worden gedefineerd. Het defineren van deze waardes zorgt er voor dat de callback types worden vervangen door een array van statische lengte. Meer informatie over de configuratie van een .options file is [hier](https://jpa.kapsi.fi/nanopb/docs/reference.html#proto-file-options) te vinden.
 
 ```cpp
 # myproto.options
 MyMessage.name         max_size:40
 MyMessage.ids          max_count:5
+
+//resulteerende struct
+typedef struct _MyMessage {
+    char name[40];
+    pb_size_t ids_count;
+    int32_t ids[5];
+} MyMessage;
 ```
 
-Een voorbeeld van het gebruik van een gegenereerde message is [insert link to Proof of Concept between arduino and pc here] te vinden
+Nu dat het bekend is hoe de NanoPb generator gebruikt moet worden volgt hier een voorbeeld van het gebruik van NanoPb voor de communicatie tusen een Arduino en een Ubuntu systeem.
+
+ [insert link to Proof of Concept between arduino and pc here]
