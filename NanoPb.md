@@ -191,6 +191,7 @@ Op het moment dat er een bericht gemaakt wordt met strings of herhaalde variabel
 
 ```cpp
 # myproto.proto
+syntax = "proto3";
 message MyMessage {
     string name         = 1;
     repeated int32 ids  = 2;
