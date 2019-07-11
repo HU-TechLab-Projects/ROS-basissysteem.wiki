@@ -204,7 +204,7 @@ typedef struct _MyMessage {
 } MyMessage;
 ```
 
-Deze callback types verwachten een callback functie die aan hun verteld wat er geencode wordt. Dit zorgt voor dat er dynamisch strings en arrays in een message verwerkt kunnen worden. Documentatie betreffende de callback functies is [hier](https://jpa.kapsi.fi/nanopb/docs/concepts.html#field-callbacks) te vinden.
+Deze callback types verwachten een callback functie die aan hun verteld wat er geencode wordt. Dit zorgt voor dat er dynamisch strings en arrays in een message verwerkt kunnen worden. Documentatie betreffende de callback functies is [hier](https://jpa.kapsi.fi/nanopb/docs/concepts.html#field-callbacks) te vinden. Ook is het zo dat de message size niet beschikbaar is op het moment dat er callback types worden gebruikt.
 
 Als het gebruik van callabck functies voor het invullen van velden niet gewenst is dan kan er in een .options file, in de zelfde map als de .proto, een maximale lengte voor strings en een maximaal aantal herhalingen voor een repeated veld worden gedefineerd. Het defineren van deze waardes zorgt er voor dat de callback types worden vervangen door een array van statische lengte. Meer informatie over de configuratie van een .options file is [hier](https://jpa.kapsi.fi/nanopb/docs/reference.html#proto-file-options) te vinden.
 
