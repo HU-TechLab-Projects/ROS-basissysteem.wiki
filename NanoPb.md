@@ -1,3 +1,10 @@
+Het doel van deze pagina is studenten een basisbegrip te geven van NanoPb zodat deze in gebruik genomen kan worden. Voor geavanceerdere implementaties van messages kan er altijd gerefereerd worden naar de documentatie van NanoPb en Protobuf zelf.
+
+[NanoPb API documentatie](https://jpa.kapsi.fi/nanopb/docs/reference.html)
+[NanoPb concepts](https://jpa.kapsi.fi/nanopb/docs/concepts.html)
+[Protobyf "proto3" language guide](https://developers.google.com/protocol-buffers/docs/proto3)
+
+
 # Installatie
 De installatie van NanoPb is een simpel proces
 
