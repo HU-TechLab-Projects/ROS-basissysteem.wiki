@@ -13,7 +13,7 @@ Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
 
 # Gebruik
 ## NanoPb files en variabelen
-De NanoPb library bied een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
+De NanoPb library biedt een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
 Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegevoegd worden aan de makefile die voor de compilatie van de code zorgt.
 
 Dit kan gedaan worden relatief aan de makefile van een project.
@@ -89,7 +89,7 @@ In de makefile van HWLIB projecten bestaat ook de SEARCH variable. Zoals in de m
 SOURCES := example.pb.c pb_common.c pb_decode.c pb_encode.c
 SEARCH  := $(NANOPB_DIR)
 ```
-Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES kan de compiler alle benodigde bestanden vinden om projecten met NanoPb te compileren door gebruik van het "make" of "make run" commando.
+Door $(NANOPB_DIR) op te geveven als een zoeklocatie en de NanoPb source bestanden, pb_common.c, pb_decode.c, pb_encode.c en example.pb.c, opgeven bij de variable SOURCES. Wordt het mogelijk voor de C++ compiler om binaries te compileren die gebuik maken van NanoPB.
 
 ### Native compilatie
 Omdat het mogelijk is om met NanoPb  communicatie tussen de Arduino en een hoger platform (bijvoorbeeld een PC of Raspeberry Pi) te implementeren is het ook handig om te weten hoe NanoPb gebruikt kan worden voor het compileren van native programma's. Hiervoor worden de volgende regels toegevoegd.
@@ -146,7 +146,7 @@ Dit is de basis van hoe te compileren
 
 # Message files
 
-NanoPb genereerd source en header files op basis van een ".proto" file. In dit bestand wordt gedefineerd welke datavelden een bericht heeft. Het voorbeeld wat hier wordt gegeven is het minimale dat nodig is voor het gebruik van NanoPb. Voor het genereren van complexere bericthen is [hier](https://developers.google.com/protocol-buffers/docs/proto3) de volledige documentatie van de proto3 syntax beschikbaar. Dit is ook de syntax die in dit voorbeeld wordt gebruikt en wordt aanbevolen over het gebruik van de proto2 syntax omdat de proto3 syntax actiever wordt onderhouden.
+NanoPb genereerd source en header files op basis van een ".proto" file. In dit bestand wordt gedefineerd welke datavelden een bericht heeft. Het voorbeeld wat hier wordt gegeven is het minimale dat nodig is voor het gebruik van NanoPb. Voor het genereren van complexere berichten is [hier](https://developers.google.com/protocol-buffers/docs/proto3) de volledige documentatie van de proto3 syntax beschikbaar. Dit is ook de syntax die in dit voorbeeld wordt gebruikt en wordt aanbevolen over het gebruik van de proto2 syntax omdat de proto3 syntax actiever wordt onderhouden.
 
  Hier volgt een voorbeeld van een ".proto" file in de proto3 syntax met simpele waardes:
 ```cpp
