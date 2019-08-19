@@ -1,0 +1,51 @@
+Het doel van deze pagina is studenten ondersteunen bij het installeren en gebruiken van ROS.
+Omdat ROS een groote library is zal er gefocused worden op de installatie, het basisgebruik van de ROS-omgeving en het publishen en subscriben van data.
+
+
+## Installatie
+Om de installatie van ROS te versimpelen worden twee methodes met dit doel beschikbaar gesteld, elk met een eigen voor- en naadeel. Beiden zijn beschikbaar voor Ubuntu op de computer en Ubunut MATE op de Raspberry Pi.
+
+De eerste methode is een isntallatiescript bedoelt voor Ubuntu systemen. Dit script is beschikbaar  op [insert link naar github hier]. Het voordeel aan het gebruik van dit script is dat het op al bestaande systemen kan worden toegevoegd. Dit is ook meteen het nadeel: het past dingen op het systeem aan. Dus als het niet gewenst is dat er op je os bepaalde aanpassingen gedaan worden is het beter om het script op een schoone installatie of virtual machine uit te voeren.
+
+De onderdelen die worden aangepast door dit script zijn:
+
+- De apt-get PPA.
+  - De PPA van ROS wordt toegevoegd zodat apt deze kan installeren.
+- De Avahi daemon
+ - Zie MDNS
+- De gebruiker die het script uitvoert wordt toegevoegd aan de dialout groep.
+  - Dit zodat ROS modulles die deze gebruiker aanroept gebruik kunnen maken van de seriele poort.
+
+Als alternatief is er ook een installatie image beschikbaar bij Brian van der Bijl of Wouter van Ooien. Dit image komt met een voorgeconfigureerde ROS installatie. Het nadeel hiervan is dat, om te voorkomen dat een al bestaande installatie wordt overschreven, dit in een virtuele omgeving(PC), of op een schone SD kaart(Pi) geinstalleerd moet worden.
+
+## MDNS
+
+MDNS wordt gebruikt om er voor te zorgen dat computers met een ROS installatie elkaar met naam kunnen aanspreken in plaats van IP adressen zonder dat er hiervoor een centrale DNS nodig is.
+Als je meer wil weten over Avahi en MDNS zie [deze link.](https://linux.die.net/man/8/avahi-daemon)
+
+Belangrijk om te weten voor gebruikers is dat in de configuratie die gebruikt wordt de Avahi daemon gebruik maakt van de computernaam om zichzelf bekend te maken op het netwerk. Dit betekent dat gebruikers in het zelfde netwerk er voor zullen moeten zorgen dat alle computers een unieke naam hebben. Voor het aanpassen van de computernaam op ubuntu zie [deze link.](https://linuxize.com/post/how-to-change-hostname-on-ubuntu-18-04/)
+
+## ROS Variabelen
+Om nodes aan elkaar te verbinden gebruikt ros twee variablen:
+ - ROS_MASTER_URI
+  - verwijst naar machine waar de ROS-CORE draait
+ - ROS_IP
+  - Adress van de huidige machine. Wordt door de ROS-CORE gebruikt om de huidge machine te identificeren.
+
+Door het gebruik van MDNS is het mogelijk om de naam van de computer met de suffix ".local" te gebruiken voor de ROS_IP variabele. Het configureren van de ROS_MASTER_URI is iets complexer. In de home folder staat na gebruik van het installatiescript (of standaard in geval van het image) een bestand genaamd "variables.sh". Dit bestand bevat de volgende regels.
+
+"""shell
+ROS_MASTER_HOSTNAME=ros-master
+ROS_PORT=11311
+"""
+
+De variable ROS_MASTER_HOSTNAME en ROS_PORT worden gebruikt om, respectievelijk, de naam van de computer waar de ROS-CORE op draait en de poort waarop het toegeangkelijk is te identificeren. Als de naam of poort niet correct zijn kunnen deze aangepast worden door ze in dit bestand aan te passen.
+
+"""shell
+ROS_MASTER_HOSTNAME=correct-master-name
+ROS_PORT=5643
+"""
+
+Deze variabelen worden elke keer dat er een terminal wordt gestard opnieuw ingeladen. Dit is niet globaal dus alle terminals die openstaan als deze variabelen worden aangepast zullen moeten worden herstart om de variabelen in te laden.
+
+## ROS Omgeving

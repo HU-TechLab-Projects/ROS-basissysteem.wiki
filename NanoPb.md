@@ -6,12 +6,16 @@ Het doel van deze pagina is studenten een basisbegrip te geven van NanoPb zodat 
 
 
 # Installatie
-De installatie van NanoPb is een simpel proces
+
 
 Download de laatste stabiele versie van NanoPb [hier.](https://jpa.kapsi.fi/nanopb/download/)
-Pak het archief uit op de gewenste locatie en NanoPb is klaar voor gebruik.
+Pak het archief uit op de gewenste locatie en NanoPB is klaar voor gebruik.
+
+Er bestaat geen voorgecompileerde versie van NanoPB voor gebruik op de Raspeberry Pi.
+Wel is het mogelijk om de gegenereede code te gebruiken als er projecten op de Raspeberry Pi gecompileerd worden.
 
 # Gebruik
+
 ## NanoPb files en variabelen
 De NanoPb library biedt een makefile aan waarin de benodigde variabelen worden gedefinieerd om de NanoPb generator vanuit een makefile correct aan te roepen.
 Om gebruik te maken van deze variabelen moet de makefile van NanoPb toegevoegd worden aan de makefile die voor de compilatie van de code zorgt.
