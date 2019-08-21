@@ -71,4 +71,4 @@ Voor het inhoudelijke gebruik van ROS bestaan er al een [aantal tutorials](http:
 - Dat ROS workspaces gemaakt met catkin via git verspreid kunnen worden.
   - Als een nieuwe node via git wordt gedownload is het nodig het  "catkin_make install" comando uit te voeren voordat ros de node herkent.
 - Op de Raspberry Pi is het verstandig om het "catkin_make" commando uit te voeren met de parameters "-j1 -l1" parameters om te voorkomen dat het compileren van code al het ramgeheugen consumeert.
-  - voorbeeld: "catkin_make -j1 -li"
+  - voorbeeld: "catkin_make -j1 -l1"
