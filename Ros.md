@@ -12,11 +12,11 @@ De onderdelen die worden aangepast door dit script zijn:
 - De apt-get PPA.
   - De PPA van ROS wordt toegevoegd zodat apt deze kan installeren.
 - De Avahi daemon
- - Zie MDNS
+  - Zie MDNS
 - De gebruiker die het script uitvoert wordt toegevoegd aan de dialout groep.
   - Dit zodat ROS modulles die deze gebruiker aanroept gebruik kunnen maken van de seriele poort.
 - ROS systeemvarriabelen worden toegevoegd aan het bashrc file.
- - Dit zorgt er voor dat de varriabelen worden ingeladen elke keer dat een terminal wordt geopend.
+  - Dit zorgt er voor dat de varriabelen worden ingeladen elke keer dat een terminal wordt geopend.
 
 Als alternatief is er ook een installatie image beschikbaar bij Brian van der Bijl of Wouter van Ooien. Dit image komt met een voorgeconfigureerde ROS installatie. Het nadeel hiervan is dat, om te voorkomen dat een al bestaande installatie wordt overschreven, dit in een virtuele omgeving(PC), of op een schone SD kaart(Pi) geinstalleerd moet worden.
 
@@ -42,9 +42,9 @@ Belangrijk om te weten voor gebruikers is dat in de configuratie die gebruikt wo
 
 ## ROS Variabelen
 Om nodes aan elkaar te verbinden gebruikt ros twee variablen:
- - ROS_MASTER_URI
+- ROS_MASTER_URI
   - verwijst naar machine waar de ROS-CORE draait
- - ROS_IP
+- ROS_IP
   - Adress van de huidige machine. Wordt door de ROS-CORE gebruikt om de huidge machine te identificeren.
 
 Door het gebruik van MDNS is het mogelijk om de naam van de computer met de suffix ".local" te gebruiken voor de ROS_IP variabele. Het configureren van de ROS_MASTER_URI is iets complexer. In de home folder staat na gebruik van het installatiescript (of standaard in geval van het image) een bestand genaamd "variables.sh". Dit bestand bevat de volgende regels.
