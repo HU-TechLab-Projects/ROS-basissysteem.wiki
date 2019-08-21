@@ -15,8 +15,23 @@ De onderdelen die worden aangepast door dit script zijn:
  - Zie MDNS
 - De gebruiker die het script uitvoert wordt toegevoegd aan de dialout groep.
   - Dit zodat ROS modulles die deze gebruiker aanroept gebruik kunnen maken van de seriele poort.
+- ROS systeemvarriabelen worden toegevoegd aan het bashrc file.
+ - Dit zorgt er voor dat de varriabelen worden ingeladen elke keer dat een terminal wordt geopend.
 
 Als alternatief is er ook een installatie image beschikbaar bij Brian van der Bijl of Wouter van Ooien. Dit image komt met een voorgeconfigureerde ROS installatie. Het nadeel hiervan is dat, om te voorkomen dat een al bestaande installatie wordt overschreven, dit in een virtuele omgeving(PC), of op een schone SD kaart(Pi) geinstalleerd moet worden.
+
+## Troubleshooting
+
+### Invalid key
+Tijdens het installeren of updaten van ROS kan het voorkomen dat er een "NO_PUBKEY" error wordt gegeven. De meestvoorkomende reden hiervoor is dat de key die het script gebruikt tijdens installatie out of date is. Het commando dat wordt gebruikt in het script om deze key toe te voegen is:
+
+```shell
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+```
+
+In dit geval kan er op [de ros installatie pagina voor ubuntu](http://wiki.ros.org/melodic/Installation/Ubuntu) gevonden worden wat het meest recente commando hier voor is. Dit commando kan vervolgens los worden uitgevoerd in de terminal of het commando in het script can worden vervangen.
+
+
 
 ## MDNS
 
@@ -34,18 +49,18 @@ Om nodes aan elkaar te verbinden gebruikt ros twee variablen:
 
 Door het gebruik van MDNS is het mogelijk om de naam van de computer met de suffix ".local" te gebruiken voor de ROS_IP variabele. Het configureren van de ROS_MASTER_URI is iets complexer. In de home folder staat na gebruik van het installatiescript (of standaard in geval van het image) een bestand genaamd "variables.sh". Dit bestand bevat de volgende regels.
 
-"""shell
+```shell
 ROS_MASTER_HOSTNAME=ros-master
 ROS_PORT=11311
-"""
+```
 
 De variable ROS_MASTER_HOSTNAME en ROS_PORT worden gebruikt om, respectievelijk, de naam van de computer waar de ROS-CORE op draait en de poort waarop het toegeangkelijk is te identificeren. Als de naam of poort niet correct zijn kunnen deze aangepast worden door ze in dit bestand aan te passen.
 
-"""shell
+```shell
 ROS_MASTER_HOSTNAME=correct-master-name
 ROS_PORT=5643
-"""
+```
 
-Deze variabelen worden elke keer dat er een terminal wordt gestard opnieuw ingeladen. Dit is niet globaal dus alle terminals die openstaan als deze variabelen worden aangepast zullen moeten worden herstart om de variabelen in te laden.
+Deze variabelen worden elke keer dat er een terminal wordt gestard opnieuw ingeladen. Dit is niet globaal dus alle terminals die open staan als deze variabelen worden aangepast zullen moeten worden herstart om de variabelen in te laden.
 
 ## ROS Omgeving
