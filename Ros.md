@@ -5,7 +5,7 @@ Omdat ROS een groote library is zal er gefocused worden op de installatie, het b
 ## Installatie
 Om de installatie van ROS te versimpelen worden twee methodes met dit doel beschikbaar gesteld, elk met een eigen voor- en naadeel. Beiden zijn beschikbaar voor Ubuntu op de computer en Ubunut MATE op de Raspberry Pi.
 
-De eerste methode is een isntallatiescript bedoelt voor Ubuntu systemen. Dit script is beschikbaar  op [insert link naar github hier]. Het voordeel aan het gebruik van dit script is dat het op al bestaande systemen kan worden toegevoegd. Dit is ook meteen het nadeel: het past dingen op het systeem aan. Dus als het niet gewenst is dat er op je os bepaalde aanpassingen gedaan worden is het beter om het script op een schoone installatie of virtual machine uit te voeren.
+De eerste methode is een isntallatiescript bedoelt voor Ubuntu systemen. Dit script is beschikbaar  op [github](https://github.com/HU-TechLab-Projects/ROS-basissysteem/tree/master/Installscript). Het voordeel aan het gebruik van dit script is dat het op al bestaande systemen kan worden toegevoegd. Dit is ook meteen het nadeel: het past dingen op het systeem aan. Dus als het niet gewenst is dat er op je os bepaalde aanpassingen gedaan worden is het beter om het script op een schoone installatie of virtual machine uit te voeren.
 
 De onderdelen die worden aangepast door dit script zijn:
 
@@ -63,4 +63,12 @@ ROS_PORT=5643
 
 Deze variabelen worden elke keer dat er een terminal wordt gestard opnieuw ingeladen. Dit is niet globaal dus alle terminals die open staan als deze variabelen worden aangepast zullen moeten worden herstart om de variabelen in te laden.
 
-## ROS Omgeving
+## Gebruik van ROS
+Voor het inhoudelijke gebruik van ROS bestaan er al een [aantal tutorials](http://wiki.ros.org/ROS/Tutorials/) die uitleg geven over hoe ROS gebruikt moet worden. Naast deze tutorials zijn er nog een aantal onderwerpen, die niet expliciet in deze tutorials worden genoemd, waar het fijn is om kennis van te hebben.
+
+- [De naamconventie van nodes etc. binnen ROS](http://wiki.ros.org/Names)
+- [Hoe variabelen werken in CMAKE](https://cmake.org/cmake/help/v3.0/command/set.html)
+- Dat ROS workspaces gemaakt met catkin via git verspreid kunnen worden.
+  - Als een nieuwe node via git wordt gedownload is het nodig het  "catkin_make install" comando uit te voeren voordat ros de node herkent.
+- Op de Raspberry Pi is het verstandig om het "catkin_make" commando uit te voeren met de parameters "-j1 -l1" parameters om te voorkomen dat het compileren van code al het ramgeheugen consumeert.
+  - voorbeeld: "catkin_make -j1 -li"
